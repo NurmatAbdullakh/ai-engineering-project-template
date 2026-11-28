@@ -1,28 +1,32 @@
 # Agent-to-skill matrix
 
-Use this matrix to load specialist guidance into a persistent role chat. Agent profiles define responsibility; skills provide task-specific methods. A role should load only the skills relevant to the assigned task, not the entire library.
-
-Skill paths are relative to `.github/skills/`. If a referenced skill is unavailable in the target environment, report that limitation and follow the repository's documented conventions instead.
+Use this matrix to load specialist guidance into a persistent role chat. Load only skills relevant to the assigned task. Paths are relative to `.github/skills/`.
 
 | Agent role | Default skills | Conditional skills |
 |---|---|---|
-| Product Owner | No dedicated product-management skill currently exists. Use the Product Owner profile and workspace workflow. | `ai/prompt-engineering` only when designing or evaluating prompts/agent instructions. |
-| Business Analyst | No dedicated business-analysis skill currently exists. Use the Business Analyst profile and approved product requirements. | `ai/prompt-engineering` only when requirements concern LLM prompts or agent behavior. |
-| Project Manager | No dedicated project-management skill currently exists. Use the Project Manager profile, task template, and workflow. | `ai/llm-evaluation` when planning evaluation work for AI features. |
-| UI/UX Designer | `frontend/ui-ux-accessibility` | `frontend/desktop-web-apps` for dense business applications; `frontend/react-nextjs-development` when design constraints depend on a React/Next.js implementation. |
-| Software Architect | `architecture/system-design` | `backend/api-design`, `backend/database-design`, `architecture/docker-cicd`, `ai/agent-development`, and `security/security-review` as relevant to the architecture scope. |
-| Backend Engineer | `backend/nodejs-backend` | `backend/api-design`, `backend/database-design`, `backend/authentication-authorization`, `backend/redis-caching`, `backend/realtime-websocket`, `architecture/docker-cicd`, `ai/tool-calling`, `ai/llm-api-integration` as relevant. |
-| Frontend Engineer | `frontend/react-nextjs-development` | `frontend/desktop-web-apps`, `frontend/telegram-mini-apps`, `frontend/pwa-development`, `frontend/offline-first-architecture`, `frontend/frontend-performance`, `frontend/ui-ux-accessibility`, `frontend/frontend-testing`, `frontend/threejs-webgl-development` as relevant. |
-| QA Engineer | No universal QA skill currently exists. Use the QA Engineer profile and target repository's test conventions. | `frontend/frontend-testing` for frontend work; `ai/llm-evaluation` for AI behavior; `security/security-review` for security test planning. |
-| Security Reviewer | `security/security-review` | `backend/authentication-authorization`, `ai/agent-development`, `ai/tool-calling`, `ai/rag-vector-search`, `architecture/docker-cicd` as relevant. |
-| DevOps Engineer | `architecture/docker-cicd` | `ai/ai-observability-cost`, `ai/llm-api-integration`, `backend/database-design` as relevant. |
-| Team Lead | No dedicated team-lead skill currently exists. Use the Team Lead profile, workflow, and handoff contract. | `architecture/system-design`, `ai/prompt-engineering`, `ai/llm-evaluation` when the task involves architecture or AI-agent quality. |
+| Product Owner | No dedicated product-management skill; use role profile and workflow. | `ai/prompt-engineering` for prompt/agent decisions. |
+| Business Analyst | No dedicated BA skill; use role profile and approved requirements. | `ai/prompt-engineering` for LLM requirements. |
+| Project Manager | No dedicated PM skill; use task template and workflow. | `ai/llm-evaluation` for AI evaluation planning. |
+| UI/UX Designer | `frontend/ui-ux-accessibility` | `frontend/desktop-web-apps`, `frontend/react-nextjs-development` as relevant. |
+| Software Architect | `architecture/system-design` | Backend API/database, Docker CI/CD, AI agent, and security skills as relevant. |
+| Backend Engineer | `backend/nodejs-backend` | API, database, auth, Redis, WebSocket, Docker, tool-calling, and LLM integration skills as relevant. |
+| Frontend Engineer | `frontend/react-nextjs-development` | Desktop, Telegram, PWA, offline-first, performance, accessibility, testing, Three.js as relevant. |
+| QA Engineer | Target repository test conventions. | `frontend/frontend-testing`, `ai/llm-evaluation`, `security/security-review`. |
+| Security Reviewer | `security/security-review` | Auth, AI agent/tool/RAG, Docker skills as relevant. |
+| DevOps Engineer | `architecture/docker-cicd` | AI observability/cost, LLM integration, database skills as relevant. |
+| Team Lead | Workflow and handoff contract. | System design, prompt engineering, LLM evaluation as relevant. |
+| Marketing Director | `marketing/market-research`, `marketing/positioning-pricing` | `marketing/growth-experiments`, `marketing/seo-content`, `marketing/conversion-analytics` based on workstream. |
+| Market Researcher | `marketing/market-research` | Positioning/pricing when research scope includes price or differentiation. |
+| Product Marketing Manager | `marketing/positioning-pricing` | Market research, SEO/content, growth experiments as relevant. |
+| Growth Marketer | `marketing/growth-experiments` | Conversion analytics, market research, positioning/pricing as relevant. |
+| SEO & Content Strategist | `marketing/seo-content` | Market research and conversion analytics as relevant. |
+| CRO & Analytics Specialist | `marketing/conversion-analytics` | Growth experiments and SEO/content as relevant. |
 
 ## Skill loading rules
 
-1. Read the skill's complete `SKILL.md` before relying on it, when the environment can access it.
-2. Start with the role's default skill(s); add conditional skills only when the task scope calls for them.
-3. Do not infer a skill is installed or executable merely because its path is listed in this repository.
-4. Skills are guidance, not authority to override Product Owner decisions, repository instructions, security policy, or accepted ADRs.
-5. Record the skills actually consulted in the task handoff when they materially influenced the work.
-6. If two skills conflict, stop and report the conflict; do not silently choose a new project convention.
+1. Read the complete relevant `SKILL.md` before relying on it.
+2. Start with default skills; add conditional skills only when scope requires them.
+3. A listed skill is guidance, not proof that a separate runtime or external capability exists.
+4. Skills cannot override Product Owner decisions, repository instructions, security policy, or accepted ADRs.
+5. Record skills actually consulted in the task handoff when material.
+6. If skills conflict, stop and report the conflict rather than silently choosing a convention.
