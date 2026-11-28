@@ -1,8 +1,8 @@
 # Reusable agent profiles
 
-These 11 role profiles are GitHub Copilot custom-agent definitions and the canonical role descriptions for the workspace's persistent chat-based team. The profiles do not create or coordinate ChatGPT conversations automatically.
+These role profiles are GitHub Copilot custom-agent definitions and canonical role descriptions for persistent, role-specific chats. Profiles do not create or coordinate ChatGPT conversations automatically.
 
-## Available agents
+## Product and engineering agents
 
 | Agent | Profile |
 |---|---|
@@ -18,18 +18,21 @@ These 11 role profiles are GitHub Copilot custom-agent definitions and the canon
 | Security Reviewer | [security-reviewer.agent.md](./security-reviewer.agent.md) |
 | Team Lead | [team-lead.agent.md](./team-lead.agent.md) |
 
-## Using a profile in GitHub Copilot
+## Marketing agents
 
-These files are stored in `.github/agents/` and can be selected as GitHub Copilot custom agents after they are merged into the repository's default branch. Copilot's agent selection behavior is specific to the supported GitHub Copilot environment.
+| Agent | Profile |
+|---|---|
+| Marketing Director (primary marketing chat) | [marketing-director.agent.md](./marketing-director.agent.md) |
+| Market Researcher | [market-researcher.agent.md](./market-researcher.agent.md) |
+| Product Marketing Manager | [product-marketing-manager.agent.md](./product-marketing-manager.agent.md) |
+| Growth Marketer | [growth-marketer.agent.md](./growth-marketer.agent.md) |
+| SEO & Content Strategist | [seo-content-strategist.agent.md](./seo-content-strategist.agent.md) |
+| CRO & Analytics Specialist | [cro-analytics-specialist.agent.md](./cro-analytics-specialist.agent.md) |
 
-## Using a profile in a persistent ChatGPT conversation
+## Using profiles
 
-Create one dedicated ChatGPT conversation per role and keep using that conversation for future tasks in the same project.
+Profiles in `.github/agents/` can be selected as GitHub Copilot custom agents after merge into the default branch, subject to the supported Copilot environment.
 
-1. Open the role profile above and copy its GitHub URL.
-2. Open [the persistent chat operating model](../../docs/team/CHAT_BASED_AGENT_OPERATING_MODEL.md).
-3. Copy the [shared bootstrap prompt](../../docs/team/templates/CHAT_AGENT_BOOTSTRAP.md) and fill in the workspace repository URL, target product repository URL, and role profile URL.
-4. Use the [agent-to-skill matrix](../../docs/team/AGENT_SKILL_MATRIX.md) to load only task-relevant skills.
-5. For later tasks in that same chat, send the Task ID/URL and expected handoff; do not repeat the full bootstrap.
+For persistent ChatGPT conversations, create one dedicated chat per role. Use [the operating model](../../docs/team/CHAT_BASED_AGENT_OPERATING_MODEL.md), [shared bootstrap prompt](../../docs/team/templates/CHAT_AGENT_BOOTSTRAP.md), and [agent-to-skill matrix](../../docs/team/AGENT_SKILL_MATRIX.md). Supply the workspace URL, target product repository URL, role profile URL, and canonical task ID/URL.
 
-If a chat cannot access GitHub or a referenced file, provide the file contents or ask the chat to request them. It must report inaccessible sources honestly. GitHub task files, decisions, PRs, and handoffs remain the cross-chat source of truth; ChatGPT conversations do not automatically share history or route tasks.
+The current model is human-coordinated: chats do not automatically share history or route work. GitHub task files, decisions, PRs, and handoffs are the shared source of truth. Marketing work follows [the Astron Marketing Operating System](../../docs/marketing/OPERATING_SYSTEM.md).
